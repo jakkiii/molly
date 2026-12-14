@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:">
+  <title>Molly</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- viewBox must keep the 354:314 ratio used by BASE_W/BASE_H in src/main.js -->
+<svg id="stage" viewBox="-24 -14 354 314" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="eyeClipL"><circle cx="0" cy="0" r="17"/></clipPath>
+    <clipPath id="eyeClipR"><circle cx="0" cy="0" r="17"/></clipPath>
+    <!-- "Boiling" lines: three slightly different wobbles that pet.js flips between, like
+         hand-drawn animation where every frame is traced again. -->
+    <filter id="boil0" filterUnits="userSpaceOnUse" x="-40" y="-40" width="400" height="360">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="boil1" filterUnits="userSpaceOnUse" x="-40" y="-40" width="400" height="360">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="boil2" filterUnits="userSpaceOnUse" x="-40" y="-40" width="400" height="360">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- coat patterns (patches, masks, blazes) are clipped to the colored-in head and body -->
+    <clipPath id="clipHead"><path transform="translate(2.5 2.5)" d="M120 44 H180 Q210 44 210 76 L220 88 L212 94 L222 104 L210 110 L214 122 L196 128 Q186 138 178 138 H122 Q114 138 104 128 L86 122 L90 110 L78 104 L88 94 L80 88 L90 76 Q90 44 120 44 Z"/></clipPath>
+    <clipPath id="clipBody"><path transform="translate(2.5 2.5)" d="M114 126 C 100 160, 78 210, 84 246 C 88 268, 212 268, 216 246 C 222 210, 200 160, 186 126 Z"/></clipPath>
+  </defs>
+
+  <!-- everything Molly-related; slides down as one piece in peek mode -->
+  <g id="scene">
+    <path class="shadow" d="M0 296 Q 80 291 160 295 T 322 294"/>
+
+    <!-- Doodle style: each part is a color fill printed a little off (translate 2.5) with
+         a marker outline on top, like a sketchbook page colored in quickly. -->
+
+    <!-- fluffy tapered tail from her right hip -->
+    <g id="tail" class="hit">
+      <path class="tail-fur" transform="translate(2.5 2.5)" d="M206 224 C 238 230 262 214 258 188 C 255 170 244 156 260 140 Q 270 132 276 140 C 262 150 264 168 270 186 C 280 222 254 244 208 238 Z"/>
+      <path class="ink" d="M206 224 C 238 230 262 214 258 188 C 255 170 244 156 260 140 Q 270 132 276 140 C 262 150 264 168 270 186 C 280 222 254 244 208 238 Z"/>
+      <path class="marks" d="M236 230 l5 -9 M257 202 l11 -2 M253 170 l11 2 M262 147 l8 -4"/>
+    </g>
+
+    <!-- pear-shaped body, cream chest ruff, lines where the legs separate -->
+    <g id="bodyG" class="hit">
+      <path class="fur" transform="translate(2.5 2.5)" d="M114 126 C 100 160, 78 210, 84 246 C 88 268, 212 268, 216 246 C 222 210, 200 160, 186 126 Z"/>
+      <g clip-path="url(#clipBody)">
+        <g class="pat" data-p="patches">
+          <path class="pa" d="M80 200 C 86 174 114 170 124 190 C 132 208 120 234 98 238 C 84 240 76 222 80 200 Z"/>
+          <path class="pb" d="M176 214 C 186 194 214 198 222 220 C 228 242 210 266 188 262 C 170 258 166 230 176 214 Z"/>
+          <path class="pa" d="M186 124 C 204 128 220 150 210 168 C 200 182 182 172 180 156 Z"/>
+          <path class="pb" d="M112 238 C 124 230 142 236 140 252 C 138 266 112 266 110 254 Z"/>
+        </g>
+        <g class="pat" data-p="mottle">
+          <path class="pa" d="M150 196 c10 -6 22 2 18 12 c-4 9 -18 8 -20 -1 z M104 160 c8 -3 14 4 10 10 c-4 6 -14 3 -12 -4 z M190 238 c6 -4 14 1 12 8 c-2 6 -12 6 -13 0 z"/>
+          <path class="pb" d="M126 206 c7 -4 16 1 13 9 c-3 7 -14 6 -15 -1 z M196 184 c6 -2 12 3 9 8 c-3 5 -11 3 -11 -2 z"/>
+        </g>
+      </g>
+      <path class="ink" d="M114 126 C 100 160, 78 210, 84 246 C 88 268, 212 268, 216 246 C 222 210, 200 160, 186 126 Z"/>
+      <path class="bib" transform="translate(2 2)" d="M118 132 Q150 150 182 132 L188 148 L178 150 L184 164 L170 164 L172 178 L158 172 L150 186 L142 172 L128 178 L130 164 L116 164 L122 150 L112 148 Z"/>
+      <path class="ink thin" d="M118 132 Q150 150 182 132 L188 148 L178 150 L184 164 L170 164 L172 178 L158 172 L150 186 L142 172 L128 178 L130 164 L116 164 L122 150 L112 148 Z"/>
+      <path class="marks" d="M98 192 l10 -6 M93 210 l12 -7 M202 192 l-10 -6 M207 210 l-12 -7"/>
+      <path class="ink thin" d="M124 204 Q 119 222 124 238 M176 204 Q 181 222 176 242"/>
+    </g>
+
+    <!-- head: rounded square with fluffy cheeks, no neck, eyes and whiskers only -->
+    <g id="head" class="hit">
+      <g id="earL" class="ear">
+        <path class="tuft" d="M105 24 C 101 12 97 5 90 -2 C 102 3 110 11 112 22 Z"/>
+        <path class="ear-l-fur" transform="translate(2.5 2.5)" d="M94 76 L106 24 Q108 18 113 22 L144 50 Z"/>
+        <path class="ink" d="M94 76 L106 24 Q108 18 113 22 L144 50 Z"/>
+        <path class="ear-inner" d="M104 64 L110 36 L132 54 Z"/>
+      </g>
+      <g id="earR" class="ear">
+        <path class="tuft" d="M195 24 C 199 12 203 5 210 -2 C 198 3 190 11 188 22 Z"/>
+        <path class="ear-r-fur" transform="translate(2.5 2.5)" d="M206 76 L194 24 Q192 18 187 22 L156 50 Z"/>
+        <path class="ink" d="M206 76 L194 24 Q192 18 187 22 L156 50 Z"/>
+        <path class="ear-inner" d="M196 64 L190 36 L168 54 Z"/>
+      </g>
+      <path class="fur" transform="translate(2.5 2.5)" d="M120 44 H180 Q210 44 210 76 L220 88 L212 94 L222 104 L210 110 L214 122 L196 128 Q186 138 178 138 H122 Q114 138 104 128 L86 122 L90 110 L78 104 L88 94 L80 88 L90 76 Q90 44 120 44 Z"/>
+      <g clip-path="url(#clipHead)">
+        <g class="pat" data-p="patches">
+          <path class="pa" d="M74 58 C 96 28 140 38 146 62 C 150 86 120 98 94 94 C 76 90 66 74 74 58 Z"/>
+          <path class="pb" d="M166 100 C 184 80 216 82 226 100 C 232 122 212 140 190 134 C 174 130 158 116 166 100 Z"/>
+        </g>
+        <g class="pat" data-p="mottle">
+          <path class="pa" d="M160 50 c9 -5 20 2 16 11 c-4 8 -17 7 -19 -1 z M112 112 c7 -4 16 1 13 9 c-3 7 -14 6 -15 -1 z M186 66 c6 -3 13 2 10 8 c-3 5 -11 4 -12 -1 z"/>
+          <path class="pb" d="M138 120 c6 -4 14 0 12 7 c-2 6 -12 6 -13 0 z M98 76 c6 -3 12 2 9 7 c-3 5 -10 3 -10 -2 z"/>
+        </g>
+        <g class="pat" data-p="mask">
+          <path class="pm" d="M150 66 C 182 66 204 90 202 112 C 200 134 178 144 150 144 C 122 144 100 134 98 112 C 96 90 118 66 150 66 Z"/>
+        </g>
+        <g class="pat" data-p="blaze">
+          <path class="pw" d="M150 68 C 143 86 134 100 114 112 C 104 120 106 142 122 142 H178 C 194 142 196 120 186 112 C 166 100 157 86 150 68 Z"/>
+        </g>
+      </g>
+      <path class="ink" d="M120 44 H180 Q210 44 210 76 L220 88 L212 94 L222 104 L210 110 L214 122 L196 128 Q186 138 178 138 H122 Q114 138 104 128 L86 122 L90 110 L78 104 L88 94 L80 88 L90 76 Q90 44 120 44 Z"/>
+      <!-- tabby "M" on the forehead and cheek marks -->
+      <path class="stripes" d="M143 62 l3 -13 l4 8 l4 -8 l3 13 M133 51 l3 11 M167 51 l-3 11 M92 96 l12 3 M208 96 l-12 3"/>
+
+      <g id="eyeL" transform="translate(128 92)">
+        <g class="eye-open" clip-path="url(#eyeClipL)">
+          <circle r="17" class="iris"/>
+          <g class="pupil"><circle class="pupil-shape" r="7.5"/><circle cx="-4" cy="-5" r="2.6" class="glint"/></g>
+          <rect class="lid" x="-19" y="-53" width="38" height="36"/>
+        </g>
+        <circle r="17" class="eye-open eye-ink"/>
+        <path class="eye-closed" d="M-12 1 Q0 9 12 1"/>
+        <path class="eye-happy" d="M-11 5 Q0 -8 11 5"/>
+      </g>
+      <g id="eyeR" transform="translate(172 92)">
+        <g class="eye-open" clip-path="url(#eyeClipR)">
+          <circle r="17" class="iris"/>
+          <g class="pupil"><circle class="pupil-shape" r="7.5"/><circle cx="-4" cy="-5" r="2.6" class="glint"/></g>
+          <rect class="lid" x="-19" y="-53" width="38" height="36"/>
+        </g>
+        <circle r="17" class="eye-open eye-ink"/>
+        <path class="eye-closed" d="M-12 1 Q0 9 12 1"/>
+        <path class="eye-happy" d="M-11 5 Q0 -8 11 5"/>
+      </g>
+
+      <ellipse id="mouthOpen" cx="150" cy="121" rx="4.5" ry="4"/>
+      <path class="whiskers" d="M110 114 L66 106 M110 119 L64 120 M110 124 L68 132 M190 114 L234 106 M190 119 L236 120 M190 124 L232 132"/>
+    </g>
+
+    <!-- keyboard in perspective, facing Molly: pet.js projects the case and keys into these -->
+    <g id="kb" class="hit">
+      <path id="kbSide" class="kb-case-side"/>
+      <path id="kbCaseFill" class="kb-case" transform="translate(2.5 2.5)"/>
+      <path id="kbCaseInk" class="ink"/>
+      <g id="keySides" transform="translate(0 2.4)"></g>
+      <g id="keyTops"></g>
+    </g>
+
+    <!-- round mouse seen from above, on your left (Molly's right). Like her keyboard it faces
+         Molly, so its buttons point toward you: her LEFT button is on YOUR right. -->
+    <g id="mouse" class="hit">
+      <g id="mouseBody">
+        <ellipse cx="10" cy="253" rx="15" ry="13.5" class="m-side"/>
+        <ellipse cx="12" cy="252" rx="15" ry="13.5" class="m-shell"/>
+        <path id="mBtnLeft" class="m-btn" d="M12 252 L27 252 A15 13.5 0 0 1 12 265.5 Z"/>
+        <path id="mBtnRight" class="m-btn" d="M12 252 L12 265.5 A15 13.5 0 0 1 -3 252 Z"/>
+        <ellipse cx="10" cy="250" rx="15" ry="13.5" class="ink"/>
+        <path class="ink thin" d="M-5 250 H25 M10 250 V263.5"/>
+        <rect id="mWheel" x="7.8" y="252.5" width="4.4" height="7.5" rx="2.2" class="m-wheel"/>
+      </g>
+    </g>
+
+    <!-- arms (an ink line under each, so they read as outlined) and paws -->
+    <g id="arms" class="hit">
+      <line id="armLe" class="arm-edge"/><line id="armL" class="arm"/>
+      <line id="armRe" class="arm-edge"/><line id="armR" class="arm"/>
+    </g>
+    <g id="paws" class="hit">
+      <g id="pawL"><ellipse class="paw" cx="2" cy="2" rx="11" ry="7.5"/><ellipse class="ink" rx="11" ry="7.5"/></g>
+      <g id="pawR"><ellipse class="paw" cx="2" cy="2" rx="11" ry="7.5"/><ellipse class="ink" rx="11" ry="7.5"/></g>
+    </g>
+
+    <g id="floaters"></g>
+    <g id="zzz">
+      <text x="214" y="40" class="z1">z</text>
+      <text x="226" y="26" class="z2">z</text>
+      <text x="240" y="10" class="z3">Z</text>
+    </g>
+    <g id="fx"></g>
+  </g>
+
+  <g id="typed">
+    <rect x="216" y="-10" width="108" height="22" rx="11" class="bubble"/>
+    <text id="typedText" x="314" y="5" text-anchor="end"></text>
+  </g>
+</svg>
+<script src="palettes.js"></script>
+<script src="sound.js"></script>
+<script src="pet.js"></script>
+</body>
+</html>

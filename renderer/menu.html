@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Molly menu</title>
+  <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<div class="panel" id="panel" role="dialog" aria-label="Molly's menu">
+
+  <header class="head">
+    <svg class="face" viewBox="0 0 40 40" aria-hidden="true">
+      <path class="f-ear" d="M7 17 L9 4 L17 10 Z M33 17 L31 4 L23 10 Z"/>
+      <path class="f-tuft" d="M9 4 L7 0 M31 4 L33 0"/>
+      <path class="f-head" d="M12 9 H28 Q35 9 35 17 L37 21 L34 23 L35 27 L30 29 Q27 33 24 33 H16 Q13 33 10 29 L5 27 L6 23 L3 21 L5 17 Q5 9 12 9 Z"/>
+      <path class="f-m" d="M17 15 l1 -4 l2 2.5 l2 -2.5 l1 4"/>
+      <circle class="f-eye" cx="15" cy="21" r="3.6"/><circle class="f-eye" cx="25" cy="21" r="3.6"/>
+      <circle class="f-pupil" cx="15.5" cy="21.5" r="1.6"/><circle class="f-pupil" cx="25.5" cy="21.5" r="1.6"/>
+    </svg>
+    <div class="title">
+      <h1>Molly</h1>
+      <p id="shortcut"></p>
+    </div>
+    <button class="icon-btn close" id="close" title="Close (Esc)" aria-label="Close"></button>
+  </header>
+
+  <div class="quick" id="quick"></div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="look" class="tab">Look</button>
+    <button role="tab" data-tab="sound" class="tab">Sound</button>
+    <button role="tab" data-tab="more" class="tab">More</button>
+  </nav>
+
+  <section class="page" data-page="look">
+    <div class="row slider-row">
+      <label for="scale">Size</label>
+      <button class="step" data-step="scale:-1" aria-label="Smaller">–</button>
+      <input type="range" id="scale" min="0.5" max="2" step="0.05">
+      <button class="step" data-step="scale:1" aria-label="Bigger">+</button>
+      <output id="scaleOut"></output>
+    </div>
+    <div class="row slider-row">
+      <label for="opacity">See-through</label>
+      <span class="step-space"></span>
+      <input type="range" id="opacity" min="0.3" max="1" step="0.05">
+      <span class="step-space"></span>
+      <output id="opacityOut"></output>
+    </div>
+    <div class="group"><h2>Coat <span class="chosen" id="coatName"></span></h2><div class="swatches" id="coat"></div></div>
+    <div class="group"><h2>Eyes <span class="chosen" id="eyesName"></span></h2><div class="swatches" id="eyes"></div></div>
+    <div class="group"><h2>Keyboard <span class="chosen" id="keyboardName"></span></h2><div class="swatches" id="keyboard"></div></div>
+    <div class="group"><h2>Mouse <span class="chosen" id="mouseName"></span></h2><div class="swatches" id="mouse"></div></div>
+  </section>
+
+  <section class="page" data-page="sound">
+    <div class="row toggle-row master">
+      <span class="ico" data-icon="speaker"></span>
+      <span class="grow">All sounds</span>
+      <button class="switch" data-key="sound" role="switch" aria-label="All sounds"></button>
+    </div>
+    <div id="volumes"></div>
+  </section>
+
+  <section class="page" data-page="more">
+    <div id="toggles"></div>
+    <div class="buttons">
+      <button class="btn" data-action="reset"><span class="ico" data-icon="home"></span>Reset position</button>
+      <button class="btn" data-action="purr"><span class="ico" data-icon="heart"></span>Pet Molly</button>
+    </div>
+    <details class="privacy">
+      <summary>What can Molly see?</summary>
+      <p>Molly notices which key you press and where your mouse is so she can copy you. She never saves
+        your keystrokes and has no internet code, so nothing is sent anywhere.</p>
+      <p>Floating keys show each key for about a second, so turn them off (or peek) while
+        screen-sharing if you type passwords. "Show typed letters" keeps only the last few letters in
+        memory and is off by default.</p>
+    </details>
+    <button class="btn quit" data-action="quit"><span class="ico" data-icon="power"></span>Quit Molly</button>
+  </section>
+
+  <footer class="tip" id="tip"><kbd>Ctrl</kbd> + scroll on Molly to resize · <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> to peek</footer>
+</div>
+<script src="palettes.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

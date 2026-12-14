@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Molly cartoon styles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#7a5a3a}a:hover{color:#4a3424}
+.sway{transform-box:fill-box;transform-origin:0% 100%;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.boil{animation:boil .45s steps(1) infinite}
+@keyframes boil{0%{filter:url(#boilA)}33%{filter:url(#boilB)}66%{filter:url(#boilC)}}
+</style>
+</helmet>
+<div style="width: 1320px; box-sizing: border-box; padding: 56px 64px 64px; background: #f6f2ec; font-family: Nunito, system-ui, sans-serif; color: #2b2420; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: 44px; font-weight: 800">Molly in different cartoon styles</h1>
+<p style="margin: 0; font-size: 18px; color: #5e534a; max-width: 980px">The same Molly in the same pose, with her paws resting in front of her keyboard and the mouse on the left, drawn five new ways. Her current flat style is the last card, for comparison. Every style keeps her brown tabby coat, golden eyes, ear tufts and cream bib.</p>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+
+<div style="background: #ffffff; border: 1px solid #ece4d8; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #e9e5df; border-radius: 14px; display: flex; justify-content: center">
+<svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Style 1: Molly with bold dark outlines">
+<defs>
+<path id="g-tail" d="M196 236 C 232 240 252 222 248 196 C 245 178 236 166 250 152 Q 258 146 263 152 C 252 160 254 176 258 194 C 266 228 240 250 198 246 Z"/>
+<path id="g-body" d="M118 150 C 100 180, 86 222, 92 250 C 96 266, 204 266, 208 250 C 214 222, 200 180, 182 150 Z"/>
+<path id="g-bib" d="M124 152 Q150 168 176 152 L180 166 L172 168 L176 180 L164 180 L165 192 L154 187 L150 198 L146 187 L135 192 L136 180 L124 180 L128 168 L120 166 Z"/>
+<path id="g-ears" d="M98 92 L108 36 Q110 30 115 34 L146 62 Z M202 92 L192 36 Q190 30 185 34 L154 62 Z"/>
+<path id="g-inner" d="M108 80 L113 48 L134 64 Z M192 80 L187 48 L166 64 Z"/>
+<path id="g-tufts" d="M109 36 C 106 26 102 19 96 13 C 106 17 112 25 114 34 Z M191 36 C 194 26 198 19 204 13 C 194 17 188 25 186 34 Z"/>
+<path id="g-head" d="M122 58 H178 Q206 58 208 88 L218 98 L210 104 L220 113 L208 118 L211 129 L194 134 Q184 146 174 146 H126 Q116 146 106 134 L89 129 L92 118 L80 113 L90 104 L82 98 L92 88 Q94 58 122 58 Z"/>
+<path id="g-stripes" d="M150 62 v14 M138 64 l3 12 M162 64 l-3 12" fill="none" stroke-linecap="round"/>
+<path id="g-whiskers" d="M112 124 L72 116 M112 129 L70 130 M112 134 L74 142 M188 124 L228 116 M188 129 L230 130 M188 134 L226 142" fill="none" stroke-linecap="round"/>
+<path id="g-legs" d="M134 202 Q131 220 135 234 M166 202 Q169 220 165 234" fill="none" stroke-linecap="round"/>
+<path id="g-paws" d="M125 240 a11 7.5 0 1 0 22 0 a11 7.5 0 1 0 -22 0 Z M153 240 a11 7.5 0 1 0 22 0 a11 7.5 0 1 0 -22 0 Z"/>
+<path id="g-kb" d="M66 246 H244 Q252 246 254 254 L262 276 Q264 284 256 284 H52 Q44 284 46 276 L56 254 Q58 246 66 246 Z"/>
+<path id="g-keys" d="M66 255 H244 M60 265 H250 M55 275 H255" fill="none" stroke-width="7" stroke-dasharray="9 3"/>
+<path id="g-accent" d="M60 265 h15 M240 275 h15" fill="none" stroke-width="7"/>
+<ellipse id="g-mouse" cx="30" cy="262" rx="14" ry="12"/>
+<path id="g-mline" d="M16 263 H44 M30 263 V274" fill="none"/>
+</defs>
+<ellipse cx="155" cy="291" rx="130" ry="5" fill="#000" opacity=".08"/>
+<g stroke="#2b1f17" stroke-width="4" stroke-linejoin="round">
+<use href="#g-tail" class="sway" fill="#8b735c"/>
+<use href="#g-body" fill="#8b735c"/>
+<use href="#g-bib" fill="#f3e6d2"/>
+<use href="#g-ears" fill="#8b735c"/>
+<use href="#g-inner" fill="#f2a7a7" stroke="none"/>
+<use href="#g-tufts" fill="#2b1f17"/>
+<use href="#g-head" fill="#8b735c"/>
+<use href="#g-stripes" stroke="#4a382a" stroke-width="4.5"/>
+<g class="blink"><circle cx="129" cy="104" r="16" fill="#ffffff"/><circle cx="131" cy="106" r="11" fill="#f2b134" stroke-width="2.5"/><circle cx="132" cy="107" r="6" fill="#1b1512" stroke="none"/><circle cx="127" cy="101" r="3.4" fill="#fff" stroke="none"/><circle cx="135" cy="111" r="1.6" fill="#fff" stroke="none"/></g>
+<g class="blink"><circle cx="171" cy="104" r="16" fill="#ffffff"/><circle cx="173" cy="106" r="11" fill="#f2b134" stroke-width="2.5"/><circle cx="174" cy="107" r="6" fill="#1b1512" stroke="none"/><circle cx="169" cy="101" r="3.4" fill="#fff" stroke="none"/><circle cx="177" cy="111" r="1.6" fill="#fff" stroke="none"/></g>
+<path d="M145 122 L155 122 L150 127 Z" fill="#f08a96" stroke-width="2.5"/>
+<path d="M150 127 q-4 6 -9 2 M150 127 q4 6 9 2" fill="none" stroke-width="2.5"/>
+<use href="#g-whiskers" stroke-width="2.5"/>
+<use href="#g-legs" stroke-width="3"/>
+<use href="#g-kb" fill="#34343b"/>
+<use href="#g-keys" stroke="#f4efe6"/>
+<use href="#g-accent" stroke="#f39a2b"/>
+<use href="#g-paws" fill="#f3e6d2" stroke-width="3"/>
+<use href="#g-mouse" fill="#f4efe6"/>
+<use href="#g-mline" stroke-width="2"/>
+<rect x="28" y="265" width="4" height="7" rx="2" fill="#f39a2b" stroke-width="1.5"/>
+</g>
+</svg>
+</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800">1. Bold outline cartoon</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5e534a">Thick dark outlines, flat colors, big white eyes with shines, and a little nose and mouth. Clearest at small sizes and over busy backgrounds.</p>
+</div>
+
+<div style="background: #ffffff; border: 1px solid #ece4d8; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #e9e5df; border-radius: 14px; display: flex; justify-content: center">
+<svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Style 2: chibi Molly with a white sticker border">
+<defs>
+<filter id="s2shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".22"/></filter>
+</defs>
+<g filter="url(#s2shadow)" fill="#ffffff" stroke="#ffffff" stroke-width="16" stroke-linejoin="round">
+<use href="#g-tail"/>
+<g transform="translate(150 250) scale(.85 .8) translate(-150 -250)"><use href="#g-body"/></g>
+<g transform="translate(150 104) scale(1.2) translate(-150 -104)"><use href="#g-ears"/><use href="#g-tufts"/><use href="#g-head"/></g>
+<use href="#g-kb"/>
+<use href="#g-mouse"/>
+</g>
+<use href="#g-tail" class="sway" fill="#b39c86"/>
+<g transform="translate(150 250) scale(.85 .8) translate(-150 -250)">
+<use href="#g-body" fill="#b39c86"/>
+<use href="#g-bib" fill="#fff6ea"/>
+</g>
+<g transform="translate(150 104) scale(1.2) translate(-150 -104)">
+<use href="#g-ears" fill="#b39c86" stroke="#b39c86" stroke-width="4" stroke-linejoin="round"/>
+<use href="#g-inner" fill="#ffb7c5"/>
+<use href="#g-tufts" fill="#6b5543"/>
+<use href="#g-head" fill="#b39c86"/>
+<use href="#g-stripes" stroke="#7d6450" stroke-width="3.5" opacity=".7"/>
+<g class="blink"><ellipse cx="129" cy="106" rx="13" ry="15" fill="#f2b134"/><ellipse cx="129" cy="107" rx="10" ry="12" fill="#2a1c14"/><circle cx="125" cy="101" r="5" fill="#fff"/><circle cx="133" cy="112" r="2" fill="#fff"/></g>
+<g class="blink"><ellipse cx="171" cy="106" rx="13" ry="15" fill="#f2b134"/><ellipse cx="171" cy="107" rx="10" ry="12" fill="#2a1c14"/><circle cx="167" cy="101" r="5" fill="#fff"/><circle cx="175" cy="112" r="2" fill="#fff"/></g>
+<ellipse cx="112" cy="124" rx="9" ry="5" fill="#ff9fb2" opacity=".6"/>
+<ellipse cx="188" cy="124" rx="9" ry="5" fill="#ff9fb2" opacity=".6"/>
+<path d="M143 127 q3.5 4 7 0 q3.5 4 7 0" fill="none" stroke="#3a2a22" stroke-width="2" stroke-linecap="round"/>
+<path d="M104 120 L86 116 M104 126 L86 128 M196 120 L214 116 M196 126 L214 128" stroke="#7d6450" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>
+</g>
+<use href="#g-kb" fill="#f7b6c8"/>
+<use href="#g-keys" stroke="#ffffff"/>
+<use href="#g-accent" stroke="#ffd27a"/>
+<use href="#g-paws" fill="#fff6ea"/>
+<use href="#g-mouse" fill="#fff6f9"/>
+<use href="#g-mline" stroke="#e79ab0" stroke-width="1.5"/>
+<rect x="28" y="265" width="4" height="7" rx="2" fill="#ff8fab"/>
+</svg>
+</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800">2. Kawaii sticker</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5e534a">Big head, small body, sparkly eyes, pink cheeks and a tiny mouth, with a thick white border like a vinyl sticker. The cutest, and it stands out on any background.</p>
+</div>
+
+<div style="background: #ffffff; border: 1px solid #ece4d8; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #fbf8f1; border-radius: 14px; display: flex; justify-content: center">
+<svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Style 3: hand-drawn doodle Molly with wobbly lines">
+<defs>
+<filter id="boilA" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="boilB" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="boilC" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<g transform="translate(3 3)">
+<use href="#g-tail" fill="#dcc6a8"/>
+<use href="#g-body" fill="#dcc6a8"/>
+<use href="#g-ears" fill="#dcc6a8"/>
+<use href="#g-head" fill="#dcc6a8"/>
+<use href="#g-bib" fill="#fdf6e8"/>
+<use href="#g-kb" fill="#d3ccc1"/>
+<use href="#g-mouse" fill="#f4efe6"/>
+<use href="#g-paws" fill="#fdf6e8"/>
+<circle cx="129" cy="104" r="13" fill="#f6c25a"/><circle cx="171" cy="104" r="13" fill="#f6c25a"/>
+</g>
+<g class="boil" fill="none" stroke="#3a2c22" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<use href="#g-tail" class="sway"/>
+<use href="#g-body"/>
+<use href="#g-bib"/>
+<use href="#g-ears"/>
+<use href="#g-inner" stroke-width="1.6"/>
+<use href="#g-tufts" fill="#3a2c22"/>
+<use href="#g-head"/>
+<path d="M146 62 l4 14 l4 -14 M136 64 l3 12 M164 64 l-3 12 M96 108 l12 3 M204 108 l-12 3"/>
+<path d="M100 200 l10 -6 M98 214 l12 -7 M200 200 l-10 -6 M202 214 l-12 -7 M236 232 l6 -8 M248 206 l8 -2 M246 180 l8 3" stroke-width="2"/>
+<g class="blink"><circle cx="129" cy="104" r="14"/><circle cx="131" cy="106" r="6" fill="#3a2c22"/></g>
+<g class="blink"><circle cx="171" cy="104" r="14"/><circle cx="173" cy="106" r="6" fill="#3a2c22"/></g>
+<path d="M146 122 L154 122 L150 127 Z M150 127 q-4 5 -8 2 M150 127 q4 5 8 2"/>
+<use href="#g-whiskers" stroke-width="1.6"/>
+<use href="#g-legs" stroke-width="2"/>
+<use href="#g-kb"/>
+<path d="M68 255 H242 M62 265 H248 M57 275 H253" stroke-width="5" stroke-dasharray="8 4" opacity=".3"/>
+<use href="#g-paws"/>
+<use href="#g-mouse"/>
+<use href="#g-mline" stroke-width="1.6"/>
+</g>
+</svg>
+</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800">3. Doodle with "boiling" lines</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5e534a">Hand-drawn marker lines that wobble a little all the time, with colors printed slightly off the lines like a sketchbook page. Looks hand-animated even when she's resting.</p>
+</div>
+
+<div style="background: #ffffff; border: 1px solid #ece4d8; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #e9e5df; border-radius: 14px; display: flex; justify-content: center">
+<svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Style 4: soft plush toy Molly with stitched seams">
+<defs>
+<radialGradient id="s4fur" cx="40%" cy="35%" r="75%"><stop offset="0%" stop-color="#bba287"/><stop offset="100%" stop-color="#76604c"/></radialGradient>
+<radialGradient id="s4bib" cx="50%" cy="30%" r="75%"><stop offset="0%" stop-color="#fffaf0"/><stop offset="100%" stop-color="#e4d2b8"/></radialGradient>
+<radialGradient id="s4eye" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#ffe199"/><stop offset="100%" stop-color="#d98a1c"/></radialGradient>
+<linearGradient id="s4kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#55555e"/><stop offset="100%" stop-color="#2a2a30"/></linearGradient>
+<filter id="s4felt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="a"><feFuncA type="table" tableValues="0 0.14"/></feComponentTransfer><feComposite in="a" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>
+</defs>
+<ellipse cx="155" cy="291" rx="130" ry="5" fill="#000" opacity=".1"/>
+<g filter="url(#s4felt)" stroke="#6a5543" stroke-width="2" stroke-linejoin="round">
+<use href="#g-tail" class="sway" fill="url(#s4fur)"/>
+<use href="#g-body" fill="url(#s4fur)"/>
+<use href="#g-bib" fill="url(#s4bib)" stroke="#d8c6ac"/>
+<use href="#g-ears" fill="url(#s4fur)"/>
+<use href="#g-inner" fill="#f3b3b0" stroke="none"/>
+<use href="#g-tufts" fill="#3d2e22" stroke="none"/>
+<use href="#g-head" fill="url(#s4fur)"/>
+<use href="#g-stripes" stroke="#4e3c2e" stroke-width="4" opacity=".7"/>
+<path d="M150 80 V144 M150 152 V196" fill="none" stroke="#e9dccb" stroke-width="1.4" stroke-dasharray="3 3"/>
+<path d="M112 82 L116 52 L130 64 M188 82 L184 52 L170 64" fill="none" stroke="#e9dccb" stroke-width="1.3" stroke-dasharray="3 3"/>
+<g class="blink"><circle cx="129" cy="104" r="14" fill="url(#s4eye)" stroke="#5a4433"/><circle cx="130" cy="106" r="6.5" fill="#1b1512" stroke="none"/><ellipse cx="124" cy="98" rx="4.5" ry="3" fill="#fff" stroke="none" opacity=".9"/></g>
+<g class="blink"><circle cx="171" cy="104" r="14" fill="url(#s4eye)" stroke="#5a4433"/><circle cx="172" cy="106" r="6.5" fill="#1b1512" stroke="none"/><ellipse cx="166" cy="98" rx="4.5" ry="3" fill="#fff" stroke="none" opacity=".9"/></g>
+<path d="M145 121 L150 126 L155 121 M150 126 V131" fill="none" stroke="#e8818f" stroke-width="2.2" stroke-linecap="round"/>
+<use href="#g-whiskers" stroke="#fff3e0" stroke-width="1.5"/>
+<use href="#g-legs" stroke="#9c8670" stroke-width="2"/>
+<use href="#g-kb" fill="url(#s4kb)" stroke="#1f1f24"/>
+<use href="#g-keys" stroke="#f4efe6"/>
+<use href="#g-accent" stroke="#f39a2b"/>
+<path d="M68 249 H242" fill="none" stroke="#8a8a94" stroke-width="1.2" stroke-dasharray="3 3"/>
+<use href="#g-paws" fill="url(#s4bib)" stroke="#d8c6ac"/>
+<use href="#g-mouse" fill="#f4efe6" stroke="#cfc6b6"/>
+<use href="#g-mline" stroke="#8a7f70" stroke-width="1.4"/>
+</g>
+</svg>
+</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800">4. Soft plush toy</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5e534a">Puffy shading, a fuzzy felt texture, stitched seams, glossy button eyes and an embroidered nose. Molly as a cuddly stuffed toy.</p>
+</div>
+
+<div style="background: #ffffff; border: 1px solid #ece4d8; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #efe6d6; border-radius: 14px; display: flex; justify-content: center">
+<svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Style 5: paper cut-out Molly with layered shadows">
+<defs>
+<filter id="s5" x="-10%" y="-10%" width="125%" height="130%"><feDropShadow dx="1.5" dy="2.5" stdDeviation="1.2" flood-color="#2b1f17" flood-opacity=".35"/></filter>
+</defs>
+<use href="#g-tail" class="sway" fill="#9b7d61" filter="url(#s5)"/>
+<use href="#g-body" fill="#9b7d61" filter="url(#s5)"/>
+<use href="#g-bib" fill="#f3e7d3" filter="url(#s5)"/>
+<use href="#g-ears" fill="#9b7d61" filter="url(#s5)"/>
+<use href="#g-inner" fill="#e8a59c" filter="url(#s5)"/>
+<use href="#g-tufts" fill="#3d2e22" filter="url(#s5)"/>
+<use href="#g-head" fill="#9b7d61" filter="url(#s5)"/>
+<use href="#g-stripes" stroke="#5a4636" stroke-width="5" stroke-linecap="butt" filter="url(#s5)"/>
+<g class="blink" filter="url(#s5)"><circle cx="129" cy="104" r="15" fill="#f2b134"/><circle cx="131" cy="106" r="6.5" fill="#1b1512"/><circle cx="126" cy="100" r="2.6" fill="#fff"/></g>
+<g class="blink" filter="url(#s5)"><circle cx="171" cy="104" r="15" fill="#f2b134"/><circle cx="173" cy="106" r="6.5" fill="#1b1512"/><circle cx="168" cy="100" r="2.6" fill="#fff"/></g>
+<path d="M145 121 L155 121 L150 127 Z" fill="#e8a59c" filter="url(#s5)"/>
+<use href="#g-whiskers" stroke="#f3e7d3" stroke-width="2" filter="url(#s5)"/>
+<use href="#g-legs" stroke="#7d634c" stroke-width="2"/>
+<use href="#g-kb" fill="#5a4a3c" filter="url(#s5)"/>
+<use href="#g-keys" stroke="#f3e7d3" filter="url(#s5)"/>
+<use href="#g-accent" stroke="#e8893a"/>
+<use href="#g-paws" fill="#f3e7d3" filter="url(#s5)"/>
+<use href="#g-mouse" fill="#f3e7d3" filter="url(#s5)"/>
+<use href="#g-mline" stroke="#7d634c" stroke-width="1.5"/>
+</svg>
+</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800">5. Paper cut-out</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5e534a">Every part looks cut from colored paper and stacked, with a small shadow under each layer. Crafty and warm, like a picture book.</p>
+</div>
+
+<div style="background: #ffffff; border: 2px dashed #d8cbb8; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #e9e5df; border-radius: 14px; display: flex; justify-content: center">
+<svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="For comparison: Molly's current flat silhouette style">
+<ellipse cx="155" cy="291" rx="130" ry="5" fill="#000" opacity=".08"/>
+<use href="#g-tail" class="sway" fill="#7d6a58"/>
+<use href="#g-body" fill="#7d6a58"/>
+<use href="#g-bib" fill="#e6d9c6" stroke="#e6d9c6" stroke-width="3" stroke-linejoin="round"/>
+<use href="#g-ears" fill="#7d6a58" stroke="#7d6a58" stroke-width="4" stroke-linejoin="round"/>
+<use href="#g-inner" fill="#d99a94"/>
+<use href="#g-tufts" fill="#2e241d"/>
+<use href="#g-head" fill="#7d6a58" stroke="#7d6a58" stroke-width="3" stroke-linejoin="round"/>
+<use href="#g-stripes" stroke="#3b2f27" stroke-width="4"/>
+<g class="blink"><circle cx="129" cy="104" r="15" fill="#f2b134"/><circle cx="131" cy="107" r="7" fill="#1b1512"/><circle cx="126" cy="100" r="2.4" fill="#fff"/></g>
+<g class="blink"><circle cx="171" cy="104" r="15" fill="#f2b134"/><circle cx="173" cy="107" r="7" fill="#1b1512"/><circle cx="168" cy="100" r="2.4" fill="#fff"/></g>
+<use href="#g-whiskers" stroke="#f5efe6" stroke-width="1.4"/>
+<use href="#g-legs" stroke="#a8927b" stroke-width="2"/>
+<use href="#g-kb" fill="#2a2a2e"/>
+<use href="#g-keys" stroke="#f6f1e7"/>
+<use href="#g-accent" stroke="#f39a2b"/>
+<use href="#g-paws" fill="#e6d9c6"/>
+<use href="#g-mouse" fill="#f6f1e7"/>
+<use href="#g-mline" stroke="#1b1b1e" stroke-width="1.2"/>
+<rect x="28" y="265" width="4" height="7" rx="2" fill="#f39a2b"/>
+</svg>
+</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800">Now: flat silhouette</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5e534a">Molly's current look in the app, for comparison: no outlines, eyes and whiskers only, light lines where the legs separate.</p>
+</div>
+</div>
+
+<p style="margin: 0; font-size: 15px; color: #5e534a; max-width: 980px">Pixel art isn't shown here. It would mean rebuilding her animation around sprite frames, so it's a bigger project than switching between these styles.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":1340}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
